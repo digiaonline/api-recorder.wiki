@@ -1,27 +1,16 @@
-# Database configuration
-This program requires a database to run properly. Add your db configuration in src/main/resources/application.properties
-
-spring.datasource.url=[YOUR DB URL]
-spring.datasource.username=[YOUR USERNAME]
-spring.datasource.password=[YOUR DB PASSWORD]
-
-# Building the app
-`gradlew bootJar`
-
-Building requires Java 1.8. The jar is generated under build\libs
+[Installation instructions](https://github.com/digiaonline/api-recorder/wiki/Installation)
 
 # Swagger documentation
 Available at [YOUR HOST]/swagger-ui.html#/
 
-# Usage
 The typical usage flow goes like this:
 1.	Program a dataset recording (using curl/postman)
 2.	Create a player from the UI (List recordings/create a player)
 3.	Control the playback from the UI (List players/control buttons)
  
-## Program a dataset recording
+# Program a dataset recording
 
-### Single URL recording
+## Single URL recording
 POST to /record/start/single with JSON body
 
 `{
@@ -32,10 +21,11 @@ POST to /record/start/single with JSON body
   "name": [recording name],
   "method": [http method to use, default GET] ,
   "headers": [optional list of headers] ,
-  "body": [optional body]
+  "body": [optional body],
+  "feedItemPath": [Optional path to sub items, see below]
 }`
 
-### Multi URL recording
+## Multi URL recording
 POST to /api/record/start/set with body
 
 `{
@@ -43,7 +33,8 @@ POST to /api/record/start/set with body
   "duration": [recording duration in seconds],
   "start": [optional, time of the first record, format YYYY-MM-DDTHH:mm:ssZ],
   "name": [recording name],
-  "globalParameters": [Optional array of parameters, see below]
+  "globalParameters": [Optional array of parameters, see below],
+  "feedItemPath": [Optional path to sub items, see below]
 }`
 
 Recording object structure:
@@ -57,8 +48,8 @@ Recording object structure:
       "method": [http method to use, default GET]
     }
 `
-### Parameters
-It's possible to parametrize the urls to reduce the size of the json body to write. When a parameter is detected in the url, it is replaced by all the matching values found in the json, in the local parameters array and in the globalParametersArray. If there are several parameters in the URL, one url will be recorded for every combination of parameter values.
+## Parameters
+It's possible to parametrize the url or the body of the requests to reduce the size of the json. When a parameter is detected in the url/body, it is replaced by all the matching values found in the json, in the local parameters array and in the globalParametersArray. If there are several parameters in the url/body, one url/body will be recorded for every combination of parameter values.
 
 For instance the following recording object,
 `{
@@ -82,13 +73,29 @@ will record the urls:
 * http://hosttorecord.com/foo?id=456
 * http://hosttorecord.com/bar?id=456
 
-## Create a player from a recording
-Open the app in a browser. Click "list recordings" and then "Create a player".
+## Feed items
+If the document you're recording contains a list of items available at a different location (for instance a list of article urls), it's possible to record the sub items as well by specifying where to get the url of the items. At the moment this only work using jsonpath (so for json documents only). The sub items will be recorded only once. 
 
-## Control the player
+For instance if your datasource looks like
+`[{
+  "title": "article 1",
+  "url" : "http://host/path/article1"
+  },
+  {
+  "title": "article 2",
+  "url" : "http://host/path/article2"
+  }
+]`
+
+By specifying the jsonpath `$..["url"]` you will also record http://host/path/article1 and http://host/path/article2. If new articles are later added to the list, they will also be recorded.
+
+# Create a player from a recording
+Open the app in a browser. Click "list recordings" and then "Create a player". It's possible to give it a uuid of your choice or to generate a random one.
+
+# Control the player
 Open the app in a browser. Click "list players".
 * Speed: delta to the offset for every second
 * Offset: number of seconds since the beginning of the recording 
 
-## Read the data from the player
+# Read the data from the player
 The data from the recorded urls is visible at [your host]/watch/[player uuid]/url/[recorded url]
