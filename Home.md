@@ -1,4 +1,5 @@
 [Installation instructions](https://github.com/digiaonline/api-recorder/wiki/Installation)
+
 Swagger documentation available at [YOUR HOST]/swagger-ui.html#/
 
 The typical usage flow goes like this:
