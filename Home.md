@@ -98,4 +98,6 @@ Open the app in a browser. Click "list players".
 * Offset: number of seconds since the beginning of the recording 
 
 # Read the data from the player
-The data from the recorded urls is visible at [your host]/watch/[player uuid]/url/[recorded url]
+The data from the recorded urls is visible at [your host]/watch/[player uuid]/url/[recorded url] There are 2 ways to integrate this in your application:
+- add the api recorder prefix in front of the host you've recorded and make a new build
+- use a proxy with some logic that will redirect your application to the recorder. Tested with Fiddler.
