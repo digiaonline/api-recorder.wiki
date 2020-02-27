@@ -1,7 +1,5 @@
 [Installation instructions](https://github.com/digiaonline/api-recorder/wiki/Installation)
-
-# Swagger documentation
-Available at [YOUR HOST]/swagger-ui.html#/
+Swagger documentation available at [YOUR HOST]/swagger-ui.html#/
 
 The typical usage flow goes like this:
 1.	Program a dataset recording (using curl/postman)
